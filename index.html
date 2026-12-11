@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>cricket07-desktop - Play EA Sports Cricket 07 Offline on Windows & Mac</title>
+<meta name="description" content="Download cricket07-desktop and play EA Sports Cricket 07 offline on Windows and Mac. Real player names, widescreen support, HD graphics, and no internet required. Free desktop app built on Dhaiwat's browser port.">
+<meta name="keywords" content="cricket, cricket-game, cricket07, desktop-app, ea-cricket-07, electron, mac, macos, nostalgia, offline-game, retro-gaming, webgpu, windows">
+<meta name="author" content="cricket07-desktop">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://github.com/Johnsamwe/cricket07-desktop">
+<meta property="og:type" content="website">
+<meta property="og:title" content="cricket07-desktop - Play EA Sports Cricket 07 Offline">
+<meta property="og:description" content="Play EA Sports Cricket 07 offline on Windows and Mac with real player names, widescreen support, and HD graphics. Free desktop app.">
+<meta property="og:url" content="https://github.com/Johnsamwe/cricket07-desktop/releases">
+<meta property="og:site_name" content="cricket07-desktop">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="cricket07-desktop - Play EA Sports Cricket 07 Offline">
+<meta name="twitter:description" content="A free desktop app that brings EA Sports Cricket 07 back to life on Windows and Mac with real player names and HD graphics.">
+<meta name="theme-color" content="#7c3aed">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "cricket07-desktop",
+  "operatingSystem": "Windows, macOS",
+  "applicationCategory": "GameApplication",
+  "description": "Play EA Sports Cricket 07 offline on Windows and Mac with real player names, widescreen support, and HD graphics. Built on Dhaiwat's browser port.",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "downloadUrl": "https://github.com/Johnsamwe/cricket07-desktop/releases"
+}
+</script>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 0;
+    background: #f7f8fc;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: #23272f;
+    line-height: 1.7;
+    font-size: 17px;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 40px 22px 70px 22px;
+  }
+  h1 {
+    font-size: 2.1rem;
+    line-height: 1.25;
+    letter-spacing: -0.5px;
+    margin: 0 0 18px 0;
+    color: #16181d;
+    font-weight: 800;
+  }
+  h2 {
+    font-size: 1.4rem;
+    margin: 44px 0 14px 0;
+    color: #16181d;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+  }
+  h3 {
+    font-size: 1.08rem;
+    margin: 26px 0 8px 0;
+    color: #2c3038;
+    font-weight: 700;
+  }
+  p { margin: 0 0 16px 0; }
+  ul, ol { margin: 0 0 18px 0; padding-left: 24px; }
+  li { margin-bottom: 10px; }
+  a { color: #6d28d9; }
+  .lede {
+    font-size: 1.12rem;
+    color: #4a505c;
+    margin-bottom: 26px;
+  }
+  .btn {
+    display: inline-block;
+    padding: 17px 34px;
+    border-radius: 12px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    text-decoration: none;
+    color: #ffffff;
+    background: linear-gradient(135deg, #7c3aed 0%, #06b6d4 100%);
+    box-shadow: 0 10px 24px rgba(124, 58, 237, 0.32);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 30px rgba(124, 58, 237, 0.42);
+  }
+  .btn-wrap {
+    margin: 8px 0 14px 0;
+  }
+  .btn-note {
+    font-size: 0.9rem;
+    color: #6b7280;
+  }
+  .card {
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 22px 26px;
+    box-shadow: 0 4px 16px rgba(23, 26, 33, 0.07);
+    margin: 0 0 22px 0;
+  }
+  .callout {
+    background: #f0f9ff;
+    border-left: 4px solid #06b6d4;
+    border-radius: 10px;
+    padding: 18px 22px;
+    margin: 0 0 22px 0;
+  }
+  .callout p:last-child { margin-bottom: 0; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 16px;
+    margin-bottom: 10px;
+  }
+  .tile {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 18px 20px;
+    box-shadow: 0 3px 12px rgba(23, 26, 33, 0.06);
+  }
+  .tile h3 { margin-top: 0; }
+  .tile p { margin-bottom: 0; font-size: 0.96rem; color: #4a505c; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #ffffff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 3px 12px rgba(23, 26, 33, 0.06);
+    margin-bottom: 22px;
+    font-size: 0.97rem;
+  }
+  th, td {
+    text-align: left;
+    padding: 13px 18px;
+    border-bottom: 1px solid #eceef3;
+  }
+  th { background: #f1f3f9; font-weight: 700; }
+  tr:last-child td { border-bottom: none; }
+  .divider {
+    height: 1px;
+    background: #e3e6ee;
+    border: none;
+    margin: 40px 0;
+  }
+  .footer {
+    font-size: 0.9rem;
+    color: #6b7280;
+    text-align: center;
+    margin-top: 44px;
+  }
+  @media (max-width: 600px) {
+    body { font-size: 16px; }
+    h1 { font-size: 1.6rem; }
+    h2 { font-size: 1.22rem; }
+    .wrap { padding: 28px 16px 50px 16px; }
+    .btn { display: block; text-align: center; padding: 16px 20px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>🏏 cricket07-desktop - Play Cricket 07 Offline Today</h1>
+
+  <p class="lede">A free desktop app that brings EA Sports Cricket 07 back to your computer with real player names, widescreen support, and sharper HD graphics. No internet connection needed once it is set up.</p>
+
+  <div class="btn-wrap">
+    <a class="btn" href="https://github.com/Johnsamwe/cricket07-desktop/releases">Visit this link to download the application</a>
+  </div>
+  <p class="btn-note">Opens the official release page in your browser.</p>
+
+  <h2>🎮 What This App Is</h2>
+
+  <p>cricket07-desktop is a simple desktop program that lets you play the classic EA Sports Cricket 07 game on a modern Windows computer or Mac. It is built on top of Dhaiwat's browser port of the game, which means the original gameplay you remember is packed into a small app you can open with a double-click.</p>
+
+  <p>If you played Cricket 07 years ago, you will recognise the commentary, the stadiums, the bowling angles, and the timing-based batting. What you will not recognise is how clean it looks. The app adds widescreen support and higher-definition graphics, so the game fills your monitor properly instead of sitting in a small square in the middle of the screen.</p>
+
+  <p>There is nothing to configure, no accounts to create, and no online connection required. You download it, you open it, and you play.</p>
+
+  <h2>✨ What You Get</h2>
+
+  <div class="grid">
+    <div class="tile">
+      <h3>Real Player Names</h3>
+      <p>No more made-up or shortened names on the team sheets. The squads read the way you expect them to.</p>
+    </div>
+    <div class="tile">
+      <h3>Widescreen Support</h3>
+      <p>The game stretches to fit modern monitors and laptop screens instead of leaving empty black borders.</p>
+    </div>
+    <div class="tile">
+      <h3>Sharper HD Graphics</h3>
+      <p>Textures and menus have been cleaned up so the game looks crisp on current displays.</p>
+    </div>
+    <div class="tile">
+      <h3>Fully Offline</h3>
+      <p>Once the app is on your computer, you can play without any internet connection at all.</p>
+    </div>
+    <div class="tile">
+      <h3>Windows and Mac</h3>
+      <p>The same download page offers builds for both Windows and macOS, so you can pick your platform.</p>
+    </div>
+    <div class="tile">
+      <h3>Free and Simple</h3>
+      <p>No purchase, no subscription, and no installer wizard full of extra offers to click through.</p>
+    </div>
+  </div>
+
+  <h2>💻 Before You Start</h2>
+
+  <p>You do not need to be technical to get this working. As long as your computer meets the basics below, you should be fine.</p>
+
+  <table>
+    <tr>
+      <th>Requirement</th>
+      <th>What You Need</th>
+    </tr>
+    <tr>
+      <td>Operating system</td>
+      <td>Windows 10 or Windows 11 (a macOS build is also available on the same page)</td>
+    </tr>
+    <tr>
+      <td>Memory</td>
+      <td>4 GB of RAM or more</td>
+    </tr>
+    <tr>
+      <td>Free disk space</td>
+      <td>Roughly 500 MB of free space</td>
+    </tr>
+    <tr>
+      <td>Graphics</td>
+      <td>A modern graphics card or integrated graphics that supports WebGPU</td>
+    </tr>
+    <tr>
+      <td>Internet</td>
+      <td>Only needed once, to download the app</td>
+    </tr>
+    <tr>
+      <td>Other</td>
+      <td>A mouse and keyboard, or a connected game controller</td>
+    </tr>
+  </table>
+
+  <p>If your computer is a few years old but still runs a current version of Windows, it will almost certainly handle this app without any trouble.</p>
+
+  <h2>🚀 How to Download and Run on Windows</h2>
+
+  <p>Follow these steps in order. It only takes a few minutes.</p>
+
+  <ol>
+    <li>
+      <strong>Open the download page.</strong> Click the link below. It takes you to the official releases page where every available version of the app is listed.
+      <div class="btn-wrap" style="margin-top:14px;">
+        <a class="btn" href="https://github.com/Johnsamwe/cricket07-desktop/releases">Visit this link to download the application</a>
+      </div>
+    </li>
+    <li>
+      <strong>Pick the newest release.</strong> The most recent version is listed at the top of the page. Scroll to the section that says "Assets" to see the files you can download.
+    </li>
+    <li>
+      <strong>Choose the Windows file.</strong> Look for a file that mentions Windows in its name and click it. The download will start automatically in your browser.
+    </li>
+    <li>
+      <strong>Wait for the download to finish.</strong> You can watch the progress in your browser's download bar. Do not close the browser tab until it completes.
+    </li>
+    <li>
+      <strong>Open your Downloads folder.</strong> Press the Windows key on your keyboard and type "Downloads", then press Enter. Your downloaded file will be at the top of the list.
+    </li>
+    <li>
+      <strong>Start the app.</strong> Double-click the downloaded file. If Windows shows a security prompt asking whether you want to run it, click "More info" and then "Run anyway". This is normal for small independent apps.
+    </li>
+    <li>
+      <strong>Play.</strong> The game window will open on your screen. Give it a few seconds on the first launch while it prepares its files.
+    </li>
+  </ol>
+
+  <div class="callout">
+    <p><strong>A quick note about the security prompt:</strong> Windows sometimes asks for confirmation before running apps that are not from a large software company. This is expected behaviour and does not mean anything is wrong with the file.</p>
+  </div>
+
+  <h2>🕹️ Getting Started in the Game</h2>
+
+  <p>When the game opens for the first time, it takes you to the main menu. From there you can jump straight into an exhibition match, or start a longer tournament or series to build a season. Batting uses the same timing system as the original game: watch the ball, choose your shot, and press at the right moment.</p>
+
+  <p>If you prefer a gamepad, plug in your controller before opening the app and it will usually be detected automatically. If the on-screen prompts still show keyboard keys, unplug the controller, close the app, and open it again with the controller already connected.</p>
+
+  <p>Progress, settings, and any saved series are stored on your computer, so they are still there the next time you open the app.</p>
+
+  <h2>🛠️ Troubleshooting Tips</h2>
+
+  <h3>The file will not open</h3>
+  <p>Right-click the downloaded file and choose "Run as administrator" from the menu. This solves most startup problems on Windows.</p>
+
+  <h3>The window looks small or stretched</h3>
+  <p>Open the game's display settings and pick the resolution that matches your monitor. Widescreen resolutions such as 1920x1080 work best on modern screens.</p>
+
+  <h3>The game runs slowly</h3>
+  <p>Close other heavy programs such as video editors or browsers with many tabs open. Lowering the graphics quality in the game settings will also help on older machines.</p>
+
+  <h3>Windows blocks the download</h3>
+  <p>Some browsers flag files they have not seen before. Choose "Keep" from the download bar to finish saving the file, then continue with the steps above.</p>
+
+  <h3>Nothing happens after double-clicking</h3>
+  <p>Check that the download finished completely. A file that stopped partway through will not start. Delete it and download it again from the same link.</p>
+
+  <h2>❓ Frequently Asked Questions</h2>
+
+  <h3>Is this the full game?</h3>
+  <p>Yes. The app contains the complete Cricket 07 experience, running through a desktop wrapper built on Dhaiwat's browser port.</p>
+
+  <h3>Do I need to own the original game disc?</h3>
+  <p>No. Everything you need is included in the download.</p>
+
+  <h3>Does it work without the internet?</h3>
+  <p>Yes. After you have downloaded and opened the app once, you can play entirely offline.</p>
+
+  <h3>Can I play on a Mac?</h3>
+  <p>Yes. The same releases page lists macOS builds alongside the Windows ones.</p>
+
+  <h3>Is it free?</h3>
+  <p>Yes, the app is free to download and use.</p>
+
+  <h3>Where do I get updates?</h3>
+  <p>Bookmark the releases page. New versions appear there, and you can simply download the newest one to replace your old copy.</p>
+
+  <h2>🏁 Ready to Bat Again?</h2>
+
+  <p>The download page is the only place you need to go. Open it, grab the newest Windows file, and you can be back in the middle of a match in a few minutes.</p>
+
+  <div class="btn-wrap">
+    <a class="btn" href="https://github.com/Johnsamwe/cricket07-desktop/releases">Visit this link to download the application</a>
+  </div>
+
+  <hr class="divider">
+
+  <p class="footer">cricket07-desktop - Windows and Mac desktop app for offline Cricket 07 gameplay.</p>
+
+</div>
+</body>
+</html>
